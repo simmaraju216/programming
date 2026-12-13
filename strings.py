@@ -136,40 +136,40 @@
 # else:
 #     print("Not a Valid Password")
 
-s="py-123thon456pro"
-k=''
-l=[]
-sum=0
-for i in s:
-    if i.isdigit() or i=='-':
-        k+=i
-    elif k!='' and k!='-':
-        l.append(k)
-        sum+=int(k)
-        k=''
-if k != '' and k != '-':
-    l.append(k)
-    sum += int(k)
-if len(l)==0:
-    print("no num")
-else:
-    t="+".join(l)
-    t=t.replace("+-","-")
-    print(f'{t}={sum}')
+# s="py-123thon456pro-7"
+# k=''
+# l=[]
+# sum=0
+# for i in s:
+#     if i.isdigit() or i=='-':
+#         k+=i
+#     elif k!='' and k!='-':
+#         l.append(k)
+#         sum+=int(k)
+#         k=''
+# if k != '' and k != '-':
+#     l.append(k)
+#     sum += int(k)
+# if len(l)==0:
+#     print("no num")
+# else:
+#     t="+".join(l)
+#     t=t.replace("+-","-")
+#     print(f'{t}={sum}')
 """------or--------------"""
-import re
-s="py-123thon456pro"
-n = re.findall(r'-?\d+', s)
-sum=0
-if not n:
-    print("No Numbers Found")
-else:
-    t="+".join(n)
-    t=t.replace("+-","+")
-    print(t,end='')
-    for i in n:
-        sum+=int(i)
-    print(f"={sum}")
+# import re
+# s="py-123thon456pro"
+# n = re.findall(r'-?\d+', s)
+# sum=0
+# if not n:
+#     print("No Numbers Found")
+# else:
+#     t="+".join(n)
+#     t=t.replace("+-","+")
+#     print(t,end='')
+#     for i in n:
+#         sum+=int(i)
+#     print(f"={sum}")
 """---or this-else part """
 # else:
 #     nums = []
@@ -226,8 +226,10 @@ a
 # for i in range(len(s)):
 #     for j in range(i+1,len(s)+1):
 #         print(s[i:j])
+
+
 """
-Anagrams
+Anagrams  --o(nlogn)
 """
 # s=input().lower().replace(" ","")
 # t=input().lower().replace(" ","")
@@ -237,3 +239,73 @@ Anagrams
 #     print(True)
 # else:
 #     print(False)
+
+
+def are_Anagram(s,p):
+    if len(s)!=len(p):
+        return False
+    else:
+        dic={}
+        for i in s:
+            if i in dic:
+                dic[i] += 1
+            else:
+                dic[i] = 1
+        for i in p:
+            if i in dic:
+                dic[i] -= 1
+            else:
+                dic[i] = -1
+        for i in dic.values():
+            if i !=0:
+                return False
+        return True
+s = "listen"
+p = "silent"
+print(are_Anagram(s,p))
+
+def are_Anagram(s,p):
+    if len(s)!=len(p):
+        return False
+    else:
+        lt=[0]*26
+        for i in s:
+            lt[ord(i)-97]+=1
+        for i in p:
+            lt[ord(i) - 97]-= 1
+        for i in range(26):
+            if lt[i]!=0:
+                return False
+        return True
+s = "listen"
+p = "silent"
+print(are_Anagram(s,p))
+
+def fun(s):
+    dic={}
+    for i in s:
+        if i in dic:
+            dic[i]+=1
+        else:
+            dic[i]=1
+    for i in s:
+        if dic[i]!=0:
+            print(f"{i}->{dic[i]}")
+            dic[i]=0
+s="programming"
+fun(s)
+
+"""
+
+"""
+
+s = input()
+k = int(input())
+
+if k <= 0:
+    print("Invalid Length")
+elif k > len(s):
+    print("Substring not possible")
+else:
+    for i in range(len(s) - k + 1):
+        print(s[i:i + k])

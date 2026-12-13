@@ -285,3 +285,16 @@ G F E D C B A
 #             if j!=i:
 #                 print("*",end='')
 #         print()
+"""
+10 10 10 10 10 
+8 8 8 8 
+6 6 6 
+4 4 
+2 
+"""
+
+n=int(input())
+for i in range(n,0,-1):
+    for j in range(1,i+1):
+        print(i*2,end=' ')
+    print()

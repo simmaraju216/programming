@@ -1,3 +1,94 @@
+# find index of an element in a list.
+l=list(map(int,input().split()))
+n=int(input())
+if n in l:
+    c=l.count(n)
+    k=0
+    for i in range(c):
+       k=l.index(n,k)
+       print(k,end=' ')
+       k+=1
+else:
+      print("No Element Found")
+
+"""
+Input 2 : 7 5 8 2 5 4 25 8 54 8 15
+
+               8
+
+Output 2 : 2 7 9
+
+
+"""
+# Third highest number in a list.
+l=list(map(int,input().split()))
+h1=float("-inf")
+h2=h1
+h3=h2
+for i in l:
+    if i==h1 or i==h2 or i==h3:
+        continue
+    if h1<i:
+        h3=h2
+        h2=h1
+        h1=i
+    elif h2<i:
+        h3=h2
+        h2=i
+    elif h3<i:
+        h3=i
+print(h3)
+
+"""
+ find nth highest element in a list.
+"""
+l=list(map(int,input().split()))
+l.sort()
+n=int(input())
+if n>=len(l) or n<1:
+    print("Invalid Input")
+else:
+    for i in range(n-1):
+        l.remove(max(l))
+    print(max(l))
+"""
+Input  : 7 5 8 2 5 4 25 8 54 8 15
+
+               4
+
+Output  : 8
+"""
+
+"""
+ HCF of given list.
+"""
+l=list(map(int,input().split()))
+s=min(l)
+for i in range(s,0,-1):
+    c=0
+    for j in l:
+        if j%i==0:
+            c+=1
+    if c==len(l):
+        print(i)
+        break
+
+"""
+ LCM of given list
+"""
+l = list(map(int, input().split()))
+h = max(l)
+k = h
+while True:
+    c = 0
+    for i in l:
+        if h % i == 0:
+            c += 1
+    if c == len(l):
+        print(h)
+        break
+    h = h + k
+
 l=[2,2,2,3,6,9,4,9,6,3,5,7,2,1]
 for i in range(len(l)):
     c=0

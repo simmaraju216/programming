@@ -267,25 +267,31 @@ for i in range(c):
 
 
 """---Bubble sort----"""
-l=[12,32,24,44,64,85,21,11]
-for i in range(1,len(l)):
-    swap=False
-    for j in range(len(l)-i):
-        if l[j]>l[j+1]:
-            swap=True
-            l[j],l[j+1]=l[j+1],l[j]
-    if swap==False:
-        break
-print(l)
+
+def bubble_sort(l):
+    for i in range(1,len(l)):
+        swap=False
+        for j in range(len(l)-i):
+            if l[j]>l[j+1]:
+                swap=True
+                l[j],l[j+1]=l[j+1],l[j]
+        if swap==False:
+            break
+    print("Sorted list :",l)
+
+l=list(map(int,input())).split()
+bubble_sort(l)
 
 """---selection sort---"""
-l=[12,32,24,44,64,85,21,11]
-for i in range(len(l)):
-    inx = i
-    for j in range(i+1,len(l)):
-        if l[inx] > l[j]:
-            inx=j
-        l[inx],l[i]=l[i],l[inx]
-print(l)
+def selection_sort(l):
+    for i in range(len(l)):
+        inx = i
+        for j in range(i+1,len(l)):
+            if l[inx] > l[j]:
+                inx=j
+            l[inx],l[i]=l[i],l[inx]
+    print("Sorted list :",l)
+l=list(map(int,input())).split()
+selection_sort(l)
 
 """---insertion sort---"""
